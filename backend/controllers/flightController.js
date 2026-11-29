@@ -49,11 +49,6 @@ const getFlights = async(req, res) => {
             filter.departureTime = { $gte: new Date() };
         }
 
-        filter.departureTime = {
-            ...(filter.departureTime || {}),
-            $gte: filter.departureTime?.$gte || new Date()
-        };
-
         const flights = await Flight.find(filter)
             .sort({ departureTime: 1 });
 

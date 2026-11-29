@@ -37,8 +37,8 @@ const createBooking = async(req, res) => {
             },
             { new: true }
         );
-
-        if (!reservedFlight) {
+        
+        if(!reservedFlight) {
             const flight = await Flight.findById(flightId);
 
             if (!flight) {
