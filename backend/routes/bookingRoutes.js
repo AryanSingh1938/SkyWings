@@ -11,7 +11,6 @@ const router = express.Router();
 
 router.post("/", authMiddleware, createBooking);
 router.get("/", authMiddleware, getMyBookings);
-router.get("/my", authMiddleware, getMyBookings);
 router.patch("/:id/cancel", authMiddleware, cancelBooking);
 
 module.exports = router;
