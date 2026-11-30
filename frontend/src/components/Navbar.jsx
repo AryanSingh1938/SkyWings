@@ -48,11 +48,9 @@ export default function Navbar() {
             Guidelines
           </a>
 
-          {isAuthenticated && (
-            <NavLink to="/my-bookings" className={navClass}>
-              My Bookings
-            </NavLink>
-          )}
+          <NavLink to="/my-bookings" className={navClass}>
+            My Bookings
+          </NavLink>
 
           {/* Profile Nav Link */}
           <NavLink to="/profile" className={navClass}>

@@ -28,8 +28,17 @@ export default function MyBookings() {
     setError("");
 
     try {
-      const response = await api.get("/bookings/my");
-      setBookings(response.data.bookings);
+      let response;
+      try {
+        response = await api.get("/bookings");
+      } catch (firstErr) {
+        if (firstErr.response?.status === 404) {
+          response = await api.get("/bookings/my");
+        } else {
+          throw firstErr;
+        }
+      }
+      setBookings(response.data.bookings || []);
     } catch (err) {
       setError(
         err.response?.data?.message || "Unable to load your bookings."

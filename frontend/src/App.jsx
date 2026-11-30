@@ -31,6 +31,10 @@ function AppRoutes() {
           <Route element={<ProtectedRoute />}>
             <Route path="/booking/:id" element={<Booking />} />
             <Route path="/my-bookings" element={<MyBookings />} />
+            <Route path="/mybooking" element={<MyBookings />} />
+            <Route path="/my-booking" element={<MyBookings />} />
+            <Route path="/mybookings" element={<MyBookings />} />
+            <Route path="/bookings" element={<MyBookings />} />
           </Route>
 
           <Route
